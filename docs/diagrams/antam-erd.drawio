@@ -12,10 +12,10 @@
           <mxGeometry as="geometry" x="24" y="53" width="1072" height="27" />
         </mxCell>
         <mxCell id="nguoi_dung" value="nguoi_dung" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="28" y="103" width="305" height="194" />
+          <mxGeometry as="geometry" x="28" y="103" width="305" height="213" />
         </mxCell>
-        <mxCell id="nguoi_dung_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;name: TEXT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · email: TEXT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · phone: TEXT&lt;br&gt;password_hash: TEXT&lt;br&gt;customer_registered: BIGINT&lt;br&gt;job_title: TEXT&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="nguoi_dung">
-          <mxGeometry as="geometry" x="1" y="29" width="303" height="164" />
+        <mxCell id="nguoi_dung_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · email: TEXT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · phone: TEXT&lt;br&gt;customer_registered: BIGINT&lt;br&gt;job_title: TEXT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · google_subject: TEXT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · cart_id: BIGINT&lt;br&gt;cart_updated_at: TEXT&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="nguoi_dung">
+          <mxGeometry as="geometry" x="1" y="29" width="303" height="183" />
         </mxCell>
         <mxCell id="nguoi_dung_vai_tro" value="nguoi_dung_vai_tro" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="391" y="103" width="305" height="80" />
@@ -29,73 +29,59 @@
         <mxCell id="vai_tro_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · name: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="vai_tro">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="50" />
         </mxCell>
-        <mxCell id="google_accounts" value="google_accounts" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="28" y="339" width="305" height="80" />
-        </mxCell>
-        <mxCell id="google_accounts_fields" value="&lt;b&gt;PK&lt;/b&gt; · subject: TEXT&lt;br&gt;&lt;b&gt;UQ/FK&lt;/b&gt; · user_id ⇢ nguoi_dung" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="google_accounts">
-          <mxGeometry as="geometry" x="1" y="29" width="303" height="50" />
-        </mxCell>
         <mxCell id="phan_quyen" value="phan_quyen" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="391" y="339" width="305" height="99" />
+          <mxGeometry as="geometry" x="391" y="358" width="305" height="99" />
         </mxCell>
         <mxCell id="phan_quyen_fields" value="&lt;b&gt;PK/FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;&lt;b&gt;PK/FK&lt;/b&gt; · permission_id ⇢ quyen&lt;br&gt;allowed: BIGINT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="phan_quyen">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="69" />
         </mxCell>
         <mxCell id="quyen_vai_tro" value="quyen_vai_tro" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="754" y="339" width="305" height="80" />
+          <mxGeometry as="geometry" x="754" y="358" width="305" height="80" />
         </mxCell>
         <mxCell id="quyen_vai_tro_fields" value="&lt;b&gt;PK/FK&lt;/b&gt; · role_id ⇢ vai_tro&lt;br&gt;&lt;b&gt;PK/FK&lt;/b&gt; · permission_id ⇢ quyen" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="quyen_vai_tro">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="50" />
         </mxCell>
         <mxCell id="ma_otp" value="ma_otp" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="28" y="480" width="305" height="194" />
+          <mxGeometry as="geometry" x="28" y="499" width="305" height="194" />
         </mxCell>
         <mxCell id="ma_otp_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;code_hash: TEXT&lt;br&gt;purpose: TEXT&lt;br&gt;expires_at: TEXT&lt;br&gt;attempts: BIGINT&lt;br&gt;consumed: BIGINT&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="ma_otp">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="164" />
         </mxCell>
         <mxCell id="sessions" value="sessions" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="391" y="480" width="305" height="99" />
+          <mxGeometry as="geometry" x="391" y="499" width="305" height="99" />
         </mxCell>
         <mxCell id="sessions_fields" value="&lt;b&gt;PK&lt;/b&gt; · token_hash: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;expires_at: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="sessions">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="69" />
         </mxCell>
         <mxCell id="quyen" value="quyen" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="754" y="480" width="305" height="99" />
+          <mxGeometry as="geometry" x="754" y="499" width="305" height="99" />
         </mxCell>
         <mxCell id="quyen_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · code: TEXT&lt;br&gt;name: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="quyen">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="69" />
         </mxCell>
         <mxCell id="oauth_states" value="oauth_states" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="28" y="716" width="305" height="137" />
+          <mxGeometry as="geometry" x="28" y="735" width="305" height="137" />
         </mxCell>
         <mxCell id="oauth_states_fields" value="&lt;b&gt;PK&lt;/b&gt; · state_hash: TEXT&lt;br&gt;nonce: TEXT&lt;br&gt;verifier: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;expires_at: BIGINT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="oauth_states">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="107" />
         </mxCell>
         <mxCell id="nhat_ky_hoat_dong" value="nhat_ky_hoat_dong" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="391" y="716" width="305" height="175" />
+          <mxGeometry as="geometry" x="391" y="735" width="305" height="175" />
         </mxCell>
         <mxCell id="nhat_ky_hoat_dong_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;action: TEXT&lt;br&gt;entity: TEXT&lt;br&gt;entity_id: TEXT&lt;br&gt;detail: TEXT&lt;br&gt;created_at: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="nhat_ky_hoat_dong">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="145" />
         </mxCell>
         <mxCell id="settings" value="settings" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="754" y="716" width="305" height="80" />
+          <mxGeometry as="geometry" x="754" y="735" width="305" height="80" />
         </mxCell>
         <mxCell id="settings_fields" value="&lt;b&gt;PK&lt;/b&gt; · key: TEXT&lt;br&gt;value: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="settings">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="50" />
         </mxCell>
-        <mxCell id="rel_google_accounts_nguoi_dung" parent="1" edge="1" source="google_accounts" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=0;entryX=0.28;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToOne;endArrow=ERone;startFill=0;endFill=0;">
+        <mxCell id="rel_ma_otp_nguoi_dung" parent="1" edge="1" source="ma_otp" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=0;entryX=0.28;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="113" y="322" />
-              <mxPoint x="113" y="314" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_ma_otp_nguoi_dung" parent="1" edge="1" source="ma_otp" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0;entryY=0.72;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="11" y="534" />
-              <mxPoint x="11" y="243" />
+              <mxPoint x="113" y="482" />
+              <mxPoint x="113" y="333" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -104,7 +90,7 @@
             <Array as="points">
               <mxPoint x="374" y="161" />
               <mxPoint x="350" y="161" />
-              <mxPoint x="350" y="157" />
+              <mxPoint x="350" y="163" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -119,45 +105,42 @@
         <mxCell id="rel_nhat_ky_hoat_dong_nguoi_dung" parent="1" edge="1" source="nhat_ky_hoat_dong" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=1;entryY=0.72;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="374" y="765" />
-              <mxPoint x="350" y="765" />
-              <mxPoint x="350" y="243" />
+              <mxPoint x="374" y="784" />
+              <mxPoint x="350" y="784" />
+              <mxPoint x="350" y="256" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_oauth_states_nguoi_dung" parent="1" edge="1" source="oauth_states" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0;entryY=0.5;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;">
+        <mxCell id="rel_oauth_states_nguoi_dung" parent="1" edge="1" source="oauth_states" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0;entryY=0.72;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERzeroToOne;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="11" y="754" />
-              <mxPoint x="10" y="754" />
-              <mxPoint x="10" y="200" />
-              <mxPoint x="11" y="200" />
+              <mxPoint x="11" y="773" />
+              <mxPoint x="11" y="256" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_phan_quyen_nguoi_dung" parent="1" edge="1" source="phan_quyen" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=1;entryY=0.5;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
+        <mxCell id="rel_phan_quyen_nguoi_dung" parent="1" edge="1" source="phan_quyen" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0.72;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="374" y="367" />
-              <mxPoint x="351" y="367" />
-              <mxPoint x="351" y="200" />
-              <mxPoint x="350" y="200" />
+              <mxPoint x="374" y="386" />
+              <mxPoint x="248" y="386" />
+              <mxPoint x="248" y="333" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel_phan_quyen_quyen" parent="1" edge="1" source="phan_quyen" target="quyen" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.72;entryX=0;entryY=0.28;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="713" y="410" />
-              <mxPoint x="737" y="410" />
-              <mxPoint x="737" y="508" />
+              <mxPoint x="713" y="429" />
+              <mxPoint x="737" y="429" />
+              <mxPoint x="737" y="527" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="rel_quyen_vai_tro_vai_tro" parent="1" edge="1" source="quyen_vai_tro" target="vai_tro" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=0;entryX=0.28;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="839" y="322" />
+              <mxPoint x="839" y="341" />
               <mxPoint x="839" y="200" />
             </Array>
           </mxGeometry>
@@ -165,18 +148,18 @@
         <mxCell id="rel_quyen_vai_tro_quyen" parent="1" edge="1" source="quyen_vai_tro" target="quyen" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=1;entryX=0.28;entryY=0;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="839" y="436" />
-              <mxPoint x="839" y="463" />
+              <mxPoint x="839" y="455" />
+              <mxPoint x="839" y="482" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="rel_sessions_nguoi_dung" parent="1" edge="1" source="sessions" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=0.72;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
+        <mxCell id="rel_sessions_nguoi_dung" parent="1" edge="1" source="sessions" target="nguoi_dung" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=1;entryY=0.5;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
           <mxGeometry as="geometry" relative="1">
             <Array as="points">
-              <mxPoint x="374" y="508" />
-              <mxPoint x="357" y="508" />
-              <mxPoint x="357" y="314" />
-              <mxPoint x="248" y="314" />
+              <mxPoint x="374" y="527" />
+              <mxPoint x="351" y="527" />
+              <mxPoint x="351" y="210" />
+              <mxPoint x="350" y="210" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -330,16 +313,10 @@
         <mxCell id="dia_chi_giao_hang_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;recipient: TEXT&lt;br&gt;phone: TEXT&lt;br&gt;line1: TEXT&lt;br&gt;ward: TEXT&lt;br&gt;district: TEXT&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="dia_chi_giao_hang">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="164" />
         </mxCell>
-        <mxCell id="gio_hang" value="gio_hang" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="391" y="103" width="305" height="99" />
-        </mxCell>
-        <mxCell id="gio_hang_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;UQ/FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;updated_at: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="gio_hang">
-          <mxGeometry as="geometry" x="1" y="29" width="303" height="69" />
-        </mxCell>
         <mxCell id="chi_tiet_gio_hang" value="chi_tiet_gio_hang" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="754" y="103" width="305" height="137" />
         </mxCell>
-        <mxCell id="chi_tiet_gio_hang_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · cart_id ⇢ gio_hang&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · product_id ⇢ thuoc&lt;br&gt;quantity: BIGINT&lt;br&gt;selected: INTEGER" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="chi_tiet_gio_hang">
+        <mxCell id="chi_tiet_gio_hang_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · cart_id ⇢ nguoi_dung.cart_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · product_id ⇢ thuoc&lt;br&gt;quantity: BIGINT&lt;br&gt;selected: INTEGER" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="chi_tiet_gio_hang">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="107" />
         </mxCell>
         <mxCell id="khuyen_mai" value="khuyen_mai" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -351,7 +328,7 @@
         <mxCell id="chi_tiet_gio_hang_combo" value="chi_tiet_gio_hang_combo" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="391" y="339" width="305" height="137" />
         </mxCell>
-        <mxCell id="chi_tiet_gio_hang_combo_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · cart_id ⇢ gio_hang&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · combo_id ⇢ combo_san_pham&lt;br&gt;quantity: INTEGER&lt;br&gt;selected: INTEGER" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="chi_tiet_gio_hang_combo">
+        <mxCell id="chi_tiet_gio_hang_combo_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · cart_id ⇢ nguoi_dung.cart_id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · combo_id ⇢ combo_san_pham&lt;br&gt;quantity: INTEGER&lt;br&gt;selected: INTEGER" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="chi_tiet_gio_hang_combo">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="107" />
         </mxCell>
         <mxCell id="combo_san_pham" value="combo_san_pham" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#2E735F;fillColor=#E8F5EE;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -405,23 +382,6 @@
               <mxPoint x="713" y="629" />
               <mxPoint x="737" y="629" />
               <mxPoint x="737" y="479" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_chi_tiet_gio_hang_gio_hang" parent="1" edge="1" source="chi_tiet_gio_hang" target="gio_hang" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.72;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="737" y="172" />
-              <mxPoint x="713" y="172" />
-              <mxPoint x="713" y="174" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="rel_chi_tiet_gio_hang_combo_gio_hang" parent="1" edge="1" source="chi_tiet_gio_hang_combo" target="gio_hang" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.28;exitY=0;entryX=0.28;entryY=1;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToMany;endArrow=ERone;startFill=0;endFill=0;">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="476" y="322" />
-              <mxPoint x="476" y="219" />
             </Array>
           </mxGeometry>
         </mxCell>
@@ -499,25 +459,11 @@
         <mxCell id="upload_intents_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;kind: TEXT&lt;br&gt;original_name: TEXT&lt;br&gt;mime_type: TEXT&lt;br&gt;size: BIGINT&lt;br&gt;expires_at: TEXT" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="upload_intents">
           <mxGeometry as="geometry" x="1" y="29" width="303" height="145" />
         </mxCell>
-        <mxCell id="yeu_cau_huy_hoan" value="yeu_cau_huy_hoan" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#957139;fillColor=#FCF4E4;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="28" y="339" width="305" height="194" />
+        <mxCell id="yeu_cau_don_hang" value="yeu_cau_don_hang" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#957139;fillColor=#FCF4E4;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="28" y="339" width="305" height="270" />
         </mxCell>
-        <mxCell id="yeu_cau_huy_hoan_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · order_id ⇢ don_hang&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;type: TEXT&lt;br&gt;reason: TEXT&lt;br&gt;status: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · handler_id ⇢ nguoi_dung&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="yeu_cau_huy_hoan">
-          <mxGeometry as="geometry" x="1" y="29" width="303" height="164" />
-        </mxCell>
-        <mxCell id="hang_tra_ve" value="hang_tra_ve" style="swimlane;startSize=28;horizontal=1;collapsible=0;swimlaneFillColor=#FFFFFF;html=1;whiteSpace=wrap;strokeColor=#957139;fillColor=#FCF4E4;fontColor=#15362D;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="391" y="339" width="305" height="194" />
-        </mxCell>
-        <mxCell id="hang_tra_ve_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;UQ/FK&lt;/b&gt; · request_id ⇢ yeu_cau_huy_hoan&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · order_id ⇢ don_hang&lt;br&gt;status: TEXT&lt;br&gt;carrier: TEXT&lt;br&gt;tracking_code: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · handler_id ⇢ nguoi_dung&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="hang_tra_ve">
-          <mxGeometry as="geometry" x="1" y="29" width="303" height="164" />
-        </mxCell>
-        <mxCell id="rel_hang_tra_ve_yeu_cau_huy_hoan" parent="1" edge="1" source="hang_tra_ve" target="yeu_cau_huy_hoan" value="" style="html=1;rounded=0;strokeColor=#607670;strokeWidth=1.2;fontColor=#294E43;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.28;entryX=1;entryY=0.28;edgeStyle=segmentEdgeStyle;startArrow=ERzeroToOne;endArrow=ERone;startFill=0;endFill=0;">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="374" y="393" />
-              <mxPoint x="350" y="393" />
-            </Array>
-          </mxGeometry>
+        <mxCell id="yeu_cau_don_hang_fields" value="&lt;b&gt;PK&lt;/b&gt; · id: BIGINT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · order_id ⇢ don_hang&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · user_id ⇢ nguoi_dung&lt;br&gt;status: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · handler_id ⇢ nguoi_dung&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; · return_id: BIGINT&lt;br&gt;return_status: TEXT&lt;br&gt;return_carrier: TEXT&lt;br&gt;return_tracking_code: TEXT&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; · return_handler_id ⇢ nguoi_dung&lt;br&gt;return_created_at: TEXT&lt;br&gt;&lt;i&gt;+ cột nghiệp vụ khác&lt;/i&gt;" style="html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;fontColor=#20362F;fontSize=12;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" vertex="1" connectable="0" parent="yeu_cau_don_hang">
+          <mxGeometry as="geometry" x="1" y="29" width="303" height="240" />
         </mxCell>
       </root>
     </mxGraphModel>
