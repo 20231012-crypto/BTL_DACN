@@ -238,9 +238,16 @@ export function openPostgres(connectionString) {
       return [];
     },
     resetSequences: async () => {
+      const { merged } = await one("SELECT to_regclass('antam.yeu_cau_don_hang') IS NOT NULL AS merged");
+      const mergedSequences = {
+        gio_hang: ['nguoi_dung', 'cart_id'],
+        yeu_cau_huy_hoan: ['yeu_cau_don_hang', 'id'],
+        hang_tra_ve: ['yeu_cau_don_hang', 'return_id'],
+      };
       for (const table of identityTables) {
+        const [owner, column] = (merged && mergedSequences[table]) || [table, 'id'];
         await query(
-          (name) => `SELECT setval(pg_get_serial_sequence('${name}.${table}','id'), COALESCE(MAX(id),1), MAX(id) IS NOT NULL) FROM ${table}`,
+          (name) => `SELECT setval(pg_get_serial_sequence('${name}.${owner}','${column}'), COALESCE(MAX(id),1), MAX(id) IS NOT NULL) FROM ${table}`,
         );
       }
     },

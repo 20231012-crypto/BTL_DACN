@@ -1299,6 +1299,18 @@ test('returned goods are tracked from approval to restock or discard', async (t)
   const direct = await deliveredReturn();
   assert.equal((await staff(`/admin/requests/${direct.requestId}`, 'PATCH', { status: 'approved', sealed: true, restock: true })).status, 200);
   assert.equal((await staff('/admin/return-goods')).data.find((row) => row.requestId === direct.requestId).status, 'restocked', 'restock at approval keeps working and is recorded');
+
+  const admin = await login('admin@antam.vn');
+  const passphrase = 'return-tracking-restore-fixture';
+  const before = await d.all('SELECT * FROM hang_tra_ve ORDER BY id');
+  const backup = await admin('/admin/backup', 'POST', { passphrase });
+  assert.equal(backup.status, 200);
+  await d.update('hang_tra_ve', { note: 'Changed after backup' }, goods.id);
+  const restored = await admin('/admin/backup/restore', 'POST', {
+    confirm: 'RESTORE_ANTAM', passphrase, backup: backup.data,
+  });
+  assert.equal(restored.status, 200, JSON.stringify(restored.body));
+  assert.deepEqual(await d.all('SELECT * FROM hang_tra_ve ORDER BY id'), before);
 });
 
 test('pending PostgreSQL migrations are applied once and never block startup', async () => {

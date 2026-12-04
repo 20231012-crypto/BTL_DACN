@@ -34,6 +34,7 @@ const tables = [
   'don_thuoc',
   'giao_dich_thanh_toan',
   'yeu_cau_huy_hoan',
+  'hang_tra_ve',
   'danh_gia',
   'nha_cung_cap',
   'phieu_nhap_kho',
@@ -51,7 +52,7 @@ const tables = [
   'google_accounts',
 ];
 const format = 'antam-backup-v1';
-const schemaVersion = 2;
+const schemaVersion = 3;
 const algorithm = 'aes-256-gcm';
 const key = (passphrase, salt) =>
   scryptSync(passphrase, salt, 32, { N: 32768, maxmem: 64 * 1024 * 1024 });
@@ -116,11 +117,13 @@ function decrypt(backup, passphrase) {
 function restoreTables(backup) {
   const snapshot = backup?.tables;
   assert(
-    snapshot && tables.every((table) => Array.isArray(snapshot[table])),
+    snapshot && tables.every((table) => table === 'hang_tra_ve' || Array.isArray(snapshot[table])) &&
+      (Array.isArray(snapshot.hang_tra_ve) ||
+        (backup.schemaVersion !== schemaVersion && snapshot.hang_tra_ve === undefined)),
     400,
     'Tệp sao lưu thiếu bảng dữ liệu.',
   );
-  if (backup.schemaVersion === schemaVersion) return snapshot;
+  if ([2, schemaVersion].includes(backup.schemaVersion)) return snapshot;
   assert(
     backup.schemaVersion === undefined &&
       ['khach_hang', 'nhan_vien', 'quan_tri_vien'].every((table) => Array.isArray(snapshot[table])),
@@ -172,7 +175,13 @@ export function installBackup(app, d, { admin, permission }) {
           await Promise.all(
             tables.map(async (table) => [
               table,
-              await d.all(`SELECT * FROM ${table}`),
+              table === 'nguoi_dung'
+                ? (await d.all('SELECT * FROM nguoi_dung')).map((row) => {
+                    // The logical cart and Google rows are exported separately.
+                    const { cart_id, cart_updated_at, google_subject, ...user } = row;
+                    return user;
+                  })
+                : await d.all(`SELECT * FROM ${table}`),
             ]),
           ),
         ),
@@ -191,6 +200,8 @@ export function installBackup(app, d, { admin, permission }) {
       'Nhập RESTORE_ANTAM để xác nhận phục hồi.',
     );
     const snapshot = restoreTables(decrypt(req.body.backup, req.body.passphrase));
+    const hasReturnTracking = Array.isArray(snapshot.hang_tra_ve);
+    snapshot.hang_tra_ve ??= [];
     for (const table of tables) {
       const columns = new Set(
         (await d.columns(table)).map((column) => column.name),
@@ -232,6 +243,11 @@ export function installBackup(app, d, { admin, permission }) {
       'Tên tệp ảnh đổi trả không hợp lệ.',
     );
     await d.transaction(async () => {
+      assert(
+        hasReturnTracking || !(await d.one('SELECT id FROM hang_tra_ve LIMIT 1')),
+        400,
+        'Bản sao lưu cũ thiếu dữ liệu hàng trả về đang có.',
+      );
       await d.deferConstraints();
       const transient = ['sessions', 'ma_otp', 'oauth_states'];
       if (d.kind === 'postgres') transient.push('upload_intents');

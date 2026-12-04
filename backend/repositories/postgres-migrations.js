@@ -1,6 +1,12 @@
 import { readFile } from 'node:fs/promises';
 
 const migrations = new URL('../../supabase/migrations/', import.meta.url);
+const compactFiles = [
+  '20261204021057_compact_account_profiles.sql',
+  '20261204022956_compact_google_identity.sql',
+  '20261204022958_compact_cart_header.sql',
+  '20261204023000_compact_return_tracking.sql',
+];
 export async function initializePostgresSchema(
   store,
   { compactExistingAccounts = false } = {},
@@ -13,7 +19,7 @@ export async function initializePostgresSchema(
     chatMessageProducts,
     userProfileFields,
     combosVouchersCart,
-    compactAccounts,
+    ...compactions
   ] = await Promise.all([
     readFile(new URL('20261118000100_minhan.sql', migrations), 'utf8'),
     readFile(new URL('20261118180033_rename_schema_to_antam.sql', migrations), 'utf8'),
@@ -22,7 +28,7 @@ export async function initializePostgresSchema(
     readFile(new URL('20261119000300_chat_message_products.sql', migrations), 'utf8'),
     readFile(new URL('20261119000400_user_profile_fields.sql', migrations), 'utf8'),
     readFile(new URL('20261123000100_combos_vouchers_cart.sql', migrations), 'utf8'),
-    readFile(new URL('20261204021057_compact_account_profiles.sql', migrations), 'utf8'),
+    ...compactFiles.map((file) => readFile(new URL(file, migrations), 'utf8')),
   ]);
 
   await store.transaction(async () => {
@@ -34,20 +40,25 @@ export async function initializePostgresSchema(
       await store.migrate(initial.replace(/^(BEGIN|COMMIT);\r?$/gm, ''));
     }
     await store.migrate(rename);
-    await store.migrate(returnGoods);
+    const { compactReturns } = await store.one(
+      "SELECT to_regclass('antam.yeu_cau_don_hang') IS NOT NULL AS \"compactReturns\"",
+    );
+    if (!compactReturns) await store.migrate(returnGoods);
     await store.migrate(orderFulfillment);
     await store.migrate(chatMessageProducts);
     await store.migrate(userProfileFields);
     await store.migrate(combosVouchersCart);
     const { present: legacyAccounts } = await store.one(
-      "SELECT to_regclass('antam.nhan_vien') IS NOT NULL AS present",
+      `SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_class WHERE relkind IN ('r','p')
+        AND oid IN (to_regclass('antam.nhan_vien'),to_regclass('antam.gio_hang'),
+          to_regclass('antam.google_accounts'),to_regclass('antam.hang_tra_ve'))) AS present`,
     );
     if (legacyAccounts && (present || previous) && !compactExistingAccounts) {
       throw new Error(
-        'Dừng bản ứng dụng cũ và sao lưu DB trước khi chạy npm run db:setup -- --compact-accounts.',
+        'Sao lưu DB trước khi chạy npm run db:setup -- --compact-accounts.',
       );
     }
-    await store.migrate(compactAccounts);
+    for (const migration of compactions) await store.migrate(migration);
     await requireCompactAccountProfiles(store);
   });
 }
