@@ -1404,9 +1404,6 @@ export function installAdmin(
         active: 1,
         verified: 0,
         password_hash: bcrypt.hashSync(randomToken(), 10),
-      });
-      await d.insert('nhan_vien', {
-        id,
         job_title: jobTitle,
       });
       await d.insert('nguoi_dung_vai_tro', {
@@ -1437,11 +1434,17 @@ export function installAdmin(
         active = req.body.active === undefined ? u.active : !!req.body.active,
         title =
           req.body.jobTitle === undefined ? u.jobTitle : req.body.jobTitle;
+      const jobTitle = title || (role === 'staff' ? 'sales' : null);
       const lockReason = text(req.body.reason, 500);
       assert(
         ['customer', 'staff', 'admin'].includes(role),
         400,
         'Vai trò không hợp lệ.',
+      );
+      assert(
+        jobTitle === null || ['pharmacist', 'sales', 'warehouse'].includes(jobTitle),
+        400,
+        'Chức danh nhân viên không hợp lệ.',
       );
       assert(
         !title || ['pharmacist', 'sales', 'warehouse'].includes(title),
@@ -1520,6 +1523,8 @@ export function installAdmin(
             name,
             phone,
             active: active ? 1 : 0,
+            job_title: jobTitle,
+            ...(role === 'customer' ? { customer_registered: 1 } : {}),
             updated_at: now(),
           },
           u.id,
@@ -1532,27 +1537,6 @@ export function installAdmin(
               .id,
           });
         }
-        if (role === 'customer')
-          await d.run('INSERT OR IGNORE INTO khach_hang(id) VALUES(?)', u.id);
-        if (role === 'admin')
-          await d.run(
-            'INSERT OR IGNORE INTO quan_tri_vien(id) VALUES(?)',
-            u.id,
-          );
-        if (role === 'staff' || title) {
-          await d.run(
-            'INSERT OR IGNORE INTO nhan_vien(id,job_title) VALUES(?,?)',
-            u.id,
-            title || 'sales',
-          );
-          await d.update(
-            'nhan_vien',
-            {
-              job_title: title || 'sales',
-            },
-            u.id,
-          );
-        } else await d.run('DELETE FROM nhan_vien WHERE id=?', u.id);
         if (req.body.permissions !== undefined) {
           await d.run('DELETE FROM phan_quyen WHERE user_id=?', u.id);
           for (const p of await d.all('SELECT id,code FROM quyen'))

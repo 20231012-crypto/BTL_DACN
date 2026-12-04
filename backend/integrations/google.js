@@ -141,9 +141,7 @@ export function installGoogleAuth(app, d, { google, secureCookies }, login) {
             password_hash: bcrypt.hashSync(randomToken(), 10),
             verified: 1,
             active: 1,
-          });
-          await d.insert('khach_hang', {
-            id,
+            customer_registered: 1,
           });
           await d.insert('nguoi_dung_vai_tro', {
             user_id: id,

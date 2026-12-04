@@ -13,9 +13,6 @@ import {
 } from './attachments.js';
 const tables = [
   'nguoi_dung',
-  'khach_hang',
-  'nhan_vien',
-  'quan_tri_vien',
   'vai_tro',
   'nguoi_dung_vai_tro',
   'quyen',
@@ -54,6 +51,7 @@ const tables = [
   'google_accounts',
 ];
 const format = 'antam-backup-v1';
+const schemaVersion = 2;
 const algorithm = 'aes-256-gcm';
 const key = (passphrase, salt) =>
   scryptSync(passphrase, salt, 32, { N: 32768, maxmem: 64 * 1024 * 1024 });
@@ -114,11 +112,61 @@ function decrypt(backup, passphrase) {
     fail(400, 'Cụm mật khẩu không đúng hoặc tệp sao lưu đã bị hỏng.');
   }
 }
+
+function restoreTables(backup) {
+  const snapshot = backup?.tables;
+  assert(
+    snapshot && tables.every((table) => Array.isArray(snapshot[table])),
+    400,
+    'Tệp sao lưu thiếu bảng dữ liệu.',
+  );
+  if (backup.schemaVersion === schemaVersion) return snapshot;
+  assert(
+    backup.schemaVersion === undefined &&
+      ['khach_hang', 'nhan_vien', 'quan_tri_vien'].every((table) => Array.isArray(snapshot[table])),
+    400,
+    'Phiên bản dữ liệu sao lưu không được hỗ trợ.',
+  );
+  const users = new Set(snapshot.nguoi_dung.map((user) => user?.id));
+  const customers = new Set();
+  const titles = new Map();
+  for (const table of ['khach_hang', 'nhan_vien', 'quan_tri_vien']) {
+    assert(snapshot[table].length <= 100000, 400, 'Bản sao lưu quá lớn.');
+    const seen = new Set();
+    for (const row of snapshot[table]) {
+      assert(
+        Number.isSafeInteger(row?.id) && users.has(row.id) && !seen.has(row.id),
+        400,
+        `Dữ liệu bảng ${table} không hợp lệ.`,
+      );
+      seen.add(row.id);
+      if (table === 'khach_hang') customers.add(row.id);
+      if (table === 'nhan_vien') {
+        assert(
+          ['pharmacist', 'sales', 'warehouse'].includes(row.job_title),
+          400,
+          'Chức danh trong bản sao lưu không hợp lệ.',
+        );
+        titles.set(row.id, row.job_title);
+      }
+    }
+  }
+  return {
+    ...snapshot,
+    nguoi_dung: snapshot.nguoi_dung.map((user) => ({
+      ...user,
+      customer_registered: customers.has(user?.id) ? 1 : 0,
+      job_title: titles.get(user?.id) ?? null,
+    })),
+  };
+}
+
 export function installBackup(app, d, { admin, permission }) {
   const allowed = [admin, permission('backup')];
   app.post('/api/admin/backup', ...allowed, async (req, res) => {
     const backup = encrypt(
       {
+        schemaVersion,
         savedAt: now(),
         tables: Object.fromEntries(
           await Promise.all(
@@ -142,12 +190,7 @@ export function installBackup(app, d, { admin, permission }) {
       400,
       'Nhập RESTORE_ANTAM để xác nhận phục hồi.',
     );
-    const snapshot = decrypt(req.body.backup, req.body.passphrase)?.tables;
-    assert(
-      snapshot && tables.every((table) => Array.isArray(snapshot[table])),
-      400,
-      'Tệp sao lưu thiếu bảng dữ liệu.',
-    );
+    const snapshot = restoreTables(decrypt(req.body.backup, req.body.passphrase));
     for (const table of tables) {
       const columns = new Set(
         (await d.columns(table)).map((column) => column.name),

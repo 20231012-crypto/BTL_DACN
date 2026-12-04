@@ -194,27 +194,14 @@ export async function seedDatabase(
           active: 1,
           verified: 1,
           created_at: now(),
+          customer_registered: role === 'customer' ? 1 : 0,
+          job_title: title,
         });
         await d.insert('nguoi_dung_vai_tro', {
           user_id: id,
           role_id: (await d.one('SELECT id FROM vai_tro WHERE name=?', role))
             .id,
         });
-        await d.insert(
-          role === 'customer'
-            ? 'khach_hang'
-            : role === 'staff'
-              ? 'nhan_vien'
-              : 'quan_tri_vien',
-          role === 'staff'
-            ? {
-                id,
-                job_title: title,
-              }
-            : {
-                id,
-              },
-        );
         if (title === 'warehouse')
           await d.insert('phan_quyen', {
             user_id: id,

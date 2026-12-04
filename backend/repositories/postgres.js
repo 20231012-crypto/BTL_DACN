@@ -5,9 +5,6 @@ const schema = 'antam';
 const previousSchema = 'minhan';
 const tables = new Set([
   'nguoi_dung',
-  'khach_hang',
-  'nhan_vien',
-  'quan_tri_vien',
   'vai_tro',
   'nguoi_dung_vai_tro',
   'quyen',
@@ -54,9 +51,6 @@ const identityTables = new Set(
   [...tables].filter(
     (table) =>
       ![
-        'khach_hang',
-        'nhan_vien',
-        'quan_tri_vien',
         'nguoi_dung_vai_tro',
         'quyen_vai_tro',
         'phan_quyen',

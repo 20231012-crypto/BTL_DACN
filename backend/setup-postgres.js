@@ -12,7 +12,9 @@ if (!process.env.DATABASE_URL) {
 
 const store = openPostgres(process.env.DATABASE_URL);
 try {
-  await initializePostgresSchema(store);
+  await initializePostgresSchema(store, {
+    compactExistingAccounts: process.argv.includes('--compact-accounts'),
+  });
   await seedDatabase(store, { demoData: false });
   const storage = supabaseStorage();
   if (storage) await storage.setup();
@@ -24,7 +26,7 @@ try {
 } catch (error) {
   console.error(
     'Khởi tạo chưa thành công. Kiểm tra cấu hình kết nối và quyền tạo schema antam.',
-    error.code || 'CONFIG',
+    error.code || error.message,
   );
   process.exitCode = 1;
 } finally {

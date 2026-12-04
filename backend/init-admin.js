@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import bcrypt from 'bcryptjs';
 import { openDatabase } from './repositories/database.js';
 import { openPostgres } from './repositories/postgres.js';
+import { requireCompactAccountProfiles } from './repositories/postgres-migrations.js';
 import { seedDatabase } from './repositories/seed.js';
 import { passwordValid } from './services/auth.js';
 if (existsSync('.env')) process.loadEnvFile('.env');
@@ -22,6 +23,7 @@ const store = process.env.DATABASE_URL
   ? openPostgres(process.env.DATABASE_URL)
   : openDatabase(process.env.DATABASE_PATH);
 try {
+  if (store.kind === 'postgres') await requireCompactAccountProfiles(store);
   await seedDatabase(store, {
     demoData: false,
   });
@@ -45,9 +47,6 @@ try {
       password_hash: bcrypt.hashSync(password, 12),
       active: 1,
       verified: 1,
-    });
-    await store.insert('quan_tri_vien', {
-      id,
     });
     await store.insert('nguoi_dung_vai_tro', {
       user_id: id,

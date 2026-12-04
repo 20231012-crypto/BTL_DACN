@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 
 const migrations = new URL('../../supabase/migrations/', import.meta.url);
-
-export async function initializePostgresSchema(store) {
+export async function initializePostgresSchema(
+  store,
+  { compactExistingAccounts = false } = {},
+) {
   const [
     initial,
     rename,
@@ -11,6 +13,7 @@ export async function initializePostgresSchema(store) {
     chatMessageProducts,
     userProfileFields,
     combosVouchersCart,
+    compactAccounts,
   ] = await Promise.all([
     readFile(new URL('20261118000100_minhan.sql', migrations), 'utf8'),
     readFile(new URL('20261118180033_rename_schema_to_antam.sql', migrations), 'utf8'),
@@ -19,13 +22,14 @@ export async function initializePostgresSchema(store) {
     readFile(new URL('20261119000300_chat_message_products.sql', migrations), 'utf8'),
     readFile(new URL('20261119000400_user_profile_fields.sql', migrations), 'utf8'),
     readFile(new URL('20261123000100_combos_vouchers_cart.sql', migrations), 'utf8'),
+    readFile(new URL('20261204021057_compact_account_profiles.sql', migrations), 'utf8'),
   ]);
 
   await store.transaction(async () => {
-    const { present } = await store.one(
-      "SELECT to_regnamespace('antam') IS NOT NULL AS present",
+    const { present, previous } = await store.one(
+      "SELECT to_regnamespace('antam') IS NOT NULL AS present, to_regnamespace('minhan') IS NOT NULL AS previous",
     );
-    if (!present) {
+    if (!present && !previous) {
       // The initial migration has its own transaction when run directly.
       await store.migrate(initial.replace(/^(BEGIN|COMMIT);\r?$/gm, ''));
     }
@@ -35,7 +39,26 @@ export async function initializePostgresSchema(store) {
     await store.migrate(chatMessageProducts);
     await store.migrate(userProfileFields);
     await store.migrate(combosVouchersCart);
+    const { present: legacyAccounts } = await store.one(
+      "SELECT to_regclass('antam.nhan_vien') IS NOT NULL AS present",
+    );
+    if (legacyAccounts && (present || previous) && !compactExistingAccounts) {
+      throw new Error(
+        'Dừng bản ứng dụng cũ và sao lưu DB trước khi chạy npm run db:setup -- --compact-accounts.',
+      );
+    }
+    await store.migrate(compactAccounts);
+    await requireCompactAccountProfiles(store);
   });
+}
+
+export async function requireCompactAccountProfiles(store) {
+  const { ready } = await store.one(`SELECT COUNT(*) = 2 AS ready
+    FROM information_schema.columns
+    WHERE table_schema='antam' AND table_name='nguoi_dung'
+      AND column_name IN ('customer_registered','job_title')`);
+  if (!ready)
+    throw new Error('Cơ sở dữ liệu chưa được nâng cấp hồ sơ tài khoản.');
 }
 
 // Áp dụng các migration nhỏ còn thiếu khi ứng dụng khởi động (an toàn khi chạy nhiều lần).

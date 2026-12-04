@@ -3,6 +3,7 @@ import { randomInt } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { openDatabase } from './repositories/database.js';
 import { openPostgres } from './repositories/postgres.js';
+import { requireCompactAccountProfiles } from './repositories/postgres-migrations.js';
 import { seedDatabase } from './repositories/seed.js';
 import { passwordValid } from './services/auth.js';
 
@@ -21,7 +22,6 @@ const ACCOUNTS = [
     name: 'Quản trị An Tâm',
     email: 'admin@antam.vn',
     role: 'admin',
-    profileTable: 'quan_tri_vien',
     profile: {},
   },
   {
@@ -30,7 +30,6 @@ const ACCOUNTS = [
     name: 'Dược sĩ Trần Thanh Hà',
     email: 'duocsi@antam.vn',
     role: 'staff',
-    profileTable: 'nhan_vien',
     profile: { job_title: 'pharmacist' },
   },
   {
@@ -39,8 +38,7 @@ const ACCOUNTS = [
     name: 'Khách demo An Tâm',
     email: 'khach@antam.vn',
     role: 'customer',
-    profileTable: 'khach_hang',
-    profile: {},
+    profile: { customer_registered: 1 },
   },
 ];
 
@@ -73,6 +71,7 @@ const target = process.env.DATABASE_URL
   : `SQLite ${process.env.DATABASE_PATH || 'backend/storage/pharmacy.sqlite'}`;
 
 try {
+  if (store.kind === 'postgres') await requireCompactAccountProfiles(store);
   await seedDatabase(store, { demoData: false });
   const results = [];
   for (const account of ACCOUNTS) {
@@ -93,7 +92,7 @@ try {
       if (id) {
         await store.update(
           'nguoi_dung',
-          { name: account.name, password_hash: hash, active: 1, verified: 1 },
+          { name: account.name, password_hash: hash, active: 1, verified: 1, ...account.profile },
           id,
         );
         // Đăng xuất mọi phiên cũ vì mật khẩu đã được đặt lại.
@@ -106,6 +105,7 @@ try {
           password_hash: hash,
           active: 1,
           verified: 1,
+          ...account.profile,
         });
       }
       await store.run(
@@ -113,10 +113,6 @@ try {
         id,
         role.id,
       );
-      if (!(await store.one(`SELECT id FROM ${account.profileTable} WHERE id=?`, id)))
-        await store.insert(account.profileTable, { id, ...account.profile });
-      else if (account.profile.job_title)
-        await store.update(account.profileTable, account.profile, id);
       return existing ? 'đặt lại' : 'tạo mới';
     });
     // Đọc lại từ cơ sở dữ liệu để chắc chắn tài khoản đăng nhập được, không chỉ "ghi thành công".

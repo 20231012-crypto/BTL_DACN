@@ -62,9 +62,7 @@ export async function publicUser(d, id) {
     if (p.allowed) granted.add(p.code);
     else granted.delete(p.code);
   }
-  const title =
-    (await d.one('SELECT job_title FROM nhan_vien WHERE id=?', id))
-      ?.job_title || null;
+  const title = u.job_title || null;
   if (title !== 'pharmacist') granted.delete('prescriptions');
   return {
     id: u.id,

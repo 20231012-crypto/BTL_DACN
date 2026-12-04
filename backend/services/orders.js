@@ -1978,8 +1978,7 @@ export function installOrders(
         d.all(
           `SELECT u.id,u.name,u.email,u.phone
            FROM nguoi_dung u
-           JOIN khach_hang k ON k.id=u.id
-           WHERE u.active=1
+           WHERE u.active=1 AND u.customer_registered=1
            ORDER BY u.name`,
         ),
         d.all(

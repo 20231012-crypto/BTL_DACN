@@ -222,9 +222,7 @@ export function installAuth(app, d, options) {
         phone,
         password_hash: bcrypt.hashSync(password, 10),
         verified: 0,
-      });
-      await d.insert('khach_hang', {
-        id: uid,
+        customer_registered: 1,
       });
       await d.insert('nguoi_dung_vai_tro', {
         user_id: uid,

@@ -22,7 +22,10 @@ import { installBackup } from './services/backup.js';
 import { installChatbot } from './services/chatbot.js';
 import { installConsultation } from './services/consultation.js';
 import { installReturnGoods } from './services/return-goods.js';
-import { applyPendingMigrations } from './repositories/postgres-migrations.js';
+import {
+  applyPendingMigrations,
+  requireCompactAccountProfiles,
+} from './repositories/postgres-migrations.js';
 import {
   installUploadIntents,
   supabaseStorage,
@@ -77,6 +80,7 @@ export async function createApp(options = {}) {
     await Promise.all([
       config.attachmentStorage?.check(),
       (async () => {
+        if (d.kind === 'postgres') await requireCompactAccountProfiles(d);
         if (d.kind === 'sqlite' || (options.testing && options.seed !== false)) {
           await seedDatabase(d, {
             demoData:

@@ -4,6 +4,45 @@ import { readFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../', import.meta.url));
+
+function compactAccountProfiles(db) {
+  const legacyTables = db.prepare(`SELECT name FROM sqlite_schema WHERE type='table'
+    AND name IN ('khach_hang','nhan_vien','quan_tri_vien')`);
+  if (!legacyTables.all().length) return;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    // Recheck after acquiring the write lock in case another process upgraded first.
+    const legacyCount = legacyTables.all().length;
+    if (legacyCount) {
+      const dependency = db.prepare(`SELECT 1 FROM sqlite_schema s
+        JOIN pragma_foreign_key_list(s.name) f
+        WHERE s.type='table' AND f."table" IN ('khach_hang','nhan_vien','quan_tri_vien')
+        LIMIT 1`).get();
+      if (legacyCount !== 3 || dependency) {
+        throw new Error(
+          'Không thể gộp hồ sơ tài khoản vì cấu trúc SQLite khác phiên bản hỗ trợ.',
+        );
+      }
+      db.exec(`
+        ALTER TABLE nguoi_dung ADD COLUMN customer_registered INTEGER NOT NULL DEFAULT 0
+          CHECK (customer_registered IN (0, 1));
+        ALTER TABLE nguoi_dung ADD COLUMN job_title TEXT
+          CHECK (job_title IN ('pharmacist', 'sales', 'warehouse'));
+        UPDATE nguoi_dung SET customer_registered=1 WHERE id IN (SELECT id FROM khach_hang);
+        UPDATE nguoi_dung SET job_title=(SELECT job_title FROM nhan_vien WHERE id=nguoi_dung.id)
+          WHERE id IN (SELECT id FROM nhan_vien);
+        DROP TABLE khach_hang;
+        DROP TABLE nhan_vien;
+        DROP TABLE quan_tri_vien;
+      `);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
 export function openDatabase(
   dbPath = path.join(root, 'backend/storage/pharmacy.sqlite'),
 ) {
@@ -14,6 +53,12 @@ export function openDatabase(
     'PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;',
   );
   db.exec(readFileSync(path.join(root, 'database/schema.sqlite.sql'), 'utf8'));
+  try {
+    compactAccountProfiles(db);
+  } catch (error) {
+    db.close();
+    throw error;
+  }
   const migrations = {
     don_hang: {
       shipping_carrier: "TEXT NOT NULL DEFAULT ''",
