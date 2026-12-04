@@ -11,7 +11,7 @@ Vercel phục vụ giao diện React và API Express trên cùng tên miền. Su
 
 ### Cập nhật cấu trúc cơ sở dữ liệu sau khi có migration mới
 
-Mỗi tệp mới trong `supabase/migrations` cần được áp dụng vào Supabase trước khi dùng chức năng tương ứng. Cách nhanh nhất là chạy lại `npm run db:setup` (an toàn khi chạy nhiều lần), hoặc mở **SQL Editor** trên Supabase và chạy nội dung tệp. Migration `20261119000100_hang_tra_ve.sql` thêm bảng `hang_tra_ve` để theo dõi hàng trả về; thiếu bảng này thì tab **Hàng trả về** trong trang quản trị sẽ báo lỗi.
+Áp dụng migration tương ứng trước khi chuyển lưu lượng sang bản ứng dụng dùng cấu trúc mới. Với migration gộp hồ sơ tài khoản, thực hiện [quy trình bảo trì và quay lui](database-compact-accounts.md#thứ-tự-áp-dụng-lên-db-đang-phục-vụ-website). `npm run db:setup` chỉ gộp trên DB cũ khi chạy với cờ `--compact-accounts`. Migration `20261119000100_hang_tra_ve.sql` thêm bảng `hang_tra_ve` để theo dõi hàng trả về; thiếu bảng này thì tab **Hàng trả về** trong trang quản trị sẽ báo lỗi.
 
 ## Thiết lập Vercel
 

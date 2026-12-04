@@ -1,5 +1,7 @@
 # Mô hình dữ liệu theo báo cáo nguồn
 
+> Tài liệu dưới đây đối chiếu báo cáo nguồn. Xem [phân tích gộp hồ sơ và sơ đồ triển khai mới](database-compact-accounts.md) để tra cấu trúc PostgreSQL/SQLite đã kiểm thử.
+
 Nguồn: mục 2.6.1–2.6.2, Bảng 2.53–2.86 của `docs/source/requirements.docx`. Báo cáo chọn **MySQL 8.0, InnoDB, utf8mb4**, gồm 34 bảng và nêu 48 khóa ngoại. Danh sách dưới đây giữ tên trường theo nguồn; các cột hạ tầng hay mở rộng của bản cài đặt cần được phân biệt rõ trong script cơ sở dữ liệu.
 
 ## 34 bảng nguồn
